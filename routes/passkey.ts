@@ -7,7 +7,6 @@ import crypto from 'node:crypto'
 import config from 'config'
 import { type Request, type Response } from 'express'
 import jwt from 'jsonwebtoken'
-import jws from 'jws'
 import {
   generateRegistrationOptions,
   verifyRegistrationResponse,
@@ -47,11 +46,14 @@ function signCeremonyToken (payload: Record<string, unknown>) {
 }
 
 function verifyCeremonyToken (token: unknown, type: string): Record<string, any> | undefined {
-  if (typeof token !== 'string' || jws.decode(token)?.header?.alg !== 'HS256') return undefined
-  let payload: Record<string, any> | undefined
-  // jsonwebtoken@0.4.0 invokes the callback synchronously
-  jwt.verify(token, ceremonySecret, (err: unknown, decoded: any) => { if (!err) payload = decoded })
-  return payload?.type === type ? payload : undefined
+  if (typeof token !== 'string') return undefined
+  try {
+    // Pinning the algorithm replaces the former check of the token's own header
+    const payload = jwt.verify(token, ceremonySecret, { algorithms: ['HS256'] }) as Record<string, any>
+    return payload?.type === type ? payload : undefined
+  } catch {
+    return undefined
+  }
 }
 
 function toTransports (passkey: PasskeyModel) {
