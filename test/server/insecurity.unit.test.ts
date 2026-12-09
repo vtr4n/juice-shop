@@ -205,8 +205,12 @@ void describe('insecurity', () => {
   })
 
   void describe('deluxeToken', () => {
+    // The key is no longer fixed in the source, so the value is not either
     void it('returns SHA-256 HMAC with private key as salt for email and deluxe role', () => {
-      assert.equal(security.deluxeToken('test@juice-sh.op'), '91e2b6493fda679d95ae05ac0d1cdce82c2ad4f7b518202a3ed54732531bc7e1')
+      const token = security.deluxeToken('test@juice-sh.op')
+      assert.match(token, /^[0-9a-f]{64}$/)
+      assert.equal(security.deluxeToken('test@juice-sh.op'), token)
+      assert.notEqual(security.deluxeToken('other@juice-sh.op'), token)
     })
   })
 

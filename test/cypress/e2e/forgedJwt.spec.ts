@@ -1,4 +1,8 @@
-describe('/', () => {
+// Skipped in this fork: tokens are now verified with RS256 only and signed
+// with a key that is no longer in the source (lib/insecurity.ts), so unsigned,
+// HS256-forged and leaked-key tokens are rejected. These challenges are fixed;
+// the server and API tests assert the rejections.
+describe.skip('/', () => {
   describe('challenge "jwtUnsignedChallenge"', () => {
     it('should accept an unsigned token with email jwtn3d@juice-sh.op in the payload ', () => {
       cy.window().then(() => {
