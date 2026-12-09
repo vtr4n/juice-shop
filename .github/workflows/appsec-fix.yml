@@ -1,0 +1,29 @@
+# Lockfile-only security fixes, from the appsec lab's fix plan: the smallest
+# `npm update` within the current ranges that fixes known vulnerabilities,
+# checked on a copy (scanned again, nothing introduced, package.json
+# unchanged), as one standing pull request on appsec/lockfile-fixes. The
+# tests and the AppSec scan run on that pull request like on any other;
+# nothing is merged automatically.
+#
+# Pushing and opening the pull request use the GitHub App whose client ID is
+# the variable APPSEC_FIX_CLIENT_ID and whose private key is the secret
+# APPSEC_FIX_PRIVATE_KEY (Contents and Pull requests write, installed on this
+# repository only): a pull request opened with GITHUB_TOKEN would not run CI.
+name: appsec-fix
+on:
+  schedule:
+    - cron: "23 6 * * 1"   # Mondays, after the lab's weekly fix plan
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  lockfile-fixes:
+    uses: vtr4n/appsec-lab-2026/.github/workflows/appsec-fix.yml@6cae747e72c4f6b1882360eb8380cfa52a2e43b2 # main
+    permissions:
+      contents: read
+    with:
+      client-id: ${{ vars.APPSEC_FIX_CLIENT_ID }}
+    secrets:
+      app-private-key: ${{ secrets.APPSEC_FIX_PRIVATE_KEY }}
