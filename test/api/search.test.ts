@@ -100,7 +100,6 @@ void describe('/rest/products/search', () => {
     assert.ok(!res.text.includes('CREATE TABLE'), 'The database schema must not leak')
   })
 
-
   void it('GET product search cannot select logically deleted christmas special by default', async () => {
     const res = await request(app)
       .get('/rest/products/search?q=seasonal%20special%20offer')
