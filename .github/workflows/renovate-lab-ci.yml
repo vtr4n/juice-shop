@@ -1,0 +1,66 @@
+# Slim CI for the Renovate experiment in this fork: the checks a dependency
+# update has to pass before it is merged. Replaces upstream's workflows
+# (multi-OS matrix, Cypress, releases, website updates needing upstream secrets).
+name: renovate-lab-ci
+on:
+  push:
+    branches: [renovate-lab, "renovate/**"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  NODE_VERSION: 24
+  NPM_VERSION: 11.19.1
+  NODE_OPTIONS: "--max_old_space_size=4096"
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+      - name: Install without build
+        run: |
+          npm install --global npm@${{ env.NPM_VERSION }}
+          npm ci --ignore-scripts
+          cd frontend && npm ci --ignore-scripts
+      - run: npm run lint
+
+  server-and-api-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+      - name: Install and build (frontend and server)
+        run: |
+          npm install --global npm@${{ env.NPM_VERSION }}
+          npm ci
+      - run: npm run test:server
+      - run: npm run test:api
+
+  frontend-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+      - name: Install and build
+        run: |
+          npm install --global npm@${{ env.NPM_VERSION }}
+          npm ci
+      - run: npm run test:frontend

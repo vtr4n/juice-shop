@@ -1,0 +1,20 @@
+// Renovate experiment on OWASP Juice Shop v20.5.0 (see RENOVATE-LAB.md).
+// Stage 1: inventory only. Renovate lists every available update on the
+// Dependency Dashboard issue and opens a pull request only for the boxes
+// ticked there.
+{
+  $schema: "https://docs.renovatebot.com/renovate-schema.json",
+  extends: ["config:recommended"],
+  labels: ["dependencies"],
+
+  // Nothing is opened without approval on the dashboard
+  dependencyDashboardApproval: true,
+
+  // Wait a week after a release before proposing it
+  minimumReleaseAge: "7 days",
+  internalChecksFilter: "strict",
+
+  // Stage 2 turns security updates on; off for now
+  vulnerabilityAlerts: { enabled: false },
+  osvVulnerabilityAlerts: false,
+}
