@@ -5523,6 +5523,17 @@
       "expires": "2027-03-08"
     },
     {
+      "id": "a62496a701ef52f8",
+      "tool": "grype",
+      "rule": "GHSA-25mm-r35j-6hgm-tar",
+      "location": "package-lock.json:1 (tar@7.5.22)",
+      "severity": "high",
+      "reason": "Not affected: tar 7.5.22 is a build-time dependency (node-gyp's installer and sqlite3's source-build action), never loaded at run time (static and dynamic checks, see the matching statements in vex/openvex.json). Fixed only in tar 8, which no parent allows yet (sqlite3 ^7.5.10, node-gyp and cacache ^7.4.3).",
+      "owner": "appsec",
+      "accepted": "2026-12-09",
+      "expires": "2027-03-09"
+    },
+    {
       "id": "2d612628c688833c",
       "tool": "grype",
       "rule": "GHSA-27r3-jxmh-p828-body-parser",
@@ -5644,6 +5655,17 @@
       "expires": "2027-03-08"
     },
     {
+      "id": "b20a594a4ae271c0",
+      "tool": "grype",
+      "rule": "GHSA-343g-5v7x-x325-tar",
+      "location": "package-lock.json:1 (tar@7.5.22)",
+      "severity": "high",
+      "reason": "Not affected: tar 7.5.22 is a build-time dependency (node-gyp's installer and sqlite3's source-build action), never loaded at run time (static and dynamic checks, see the matching statements in vex/openvex.json). Fixed only in tar 8, which no parent allows yet (sqlite3 ^7.5.10, node-gyp and cacache ^7.4.3).",
+      "owner": "appsec",
+      "accepted": "2026-12-09",
+      "expires": "2027-03-09"
+    },
+    {
       "id": "885f7392ddd13da8",
       "tool": "grype",
       "rule": "GHSA-34x7-hfp2-rc4v-tar",
@@ -5732,6 +5754,17 @@
       "expires": "2027-03-08"
     },
     {
+      "id": "cb0561a402137add",
+      "tool": "grype",
+      "rule": "GHSA-3wwj-8j6r-q339-tar",
+      "location": "package-lock.json:1 (tar@7.5.22)",
+      "severity": "high",
+      "reason": "Not affected: tar 7.5.22 is a build-time dependency (node-gyp's installer and sqlite3's source-build action), never loaded at run time (static and dynamic checks, see the matching statements in vex/openvex.json). Fixed only in tar 8, which no parent allows yet (sqlite3 ^7.5.10, node-gyp and cacache ^7.4.3).",
+      "owner": "appsec",
+      "accepted": "2026-12-09",
+      "expires": "2027-03-09"
+    },
+    {
       "id": "f8013551c61a3bc3",
       "tool": "grype",
       "rule": "GHSA-4992-7rv2-5pvq-undici",
@@ -5796,6 +5829,17 @@
       "owner": "appsec",
       "accepted": "2026-12-08",
       "expires": "2027-03-08"
+    },
+    {
+      "id": "e66ba5d571f39af3",
+      "tool": "grype",
+      "rule": "GHSA-4pf9-5fpx-xmr6-tar",
+      "location": "package-lock.json:1 (tar@7.5.22)",
+      "severity": "high",
+      "reason": "Not affected: tar 7.5.22 is a build-time dependency (node-gyp's installer and sqlite3's source-build action), never loaded at run time (static and dynamic checks, see the matching statements in vex/openvex.json). Fixed only in tar 8, which no parent allows yet (sqlite3 ^7.5.10, node-gyp and cacache ^7.4.3).",
+      "owner": "appsec",
+      "accepted": "2026-12-09",
+      "expires": "2027-03-09"
     },
     {
       "id": "6e2122d0b13a13af",
@@ -5886,6 +5930,17 @@
       "expires": "2027-03-08"
     },
     {
+      "id": "3f3f28b9a8092c8d",
+      "tool": "grype",
+      "rule": "GHSA-5qxq-cgm8-6j7r-tar",
+      "location": "package-lock.json:1 (tar@7.5.22)",
+      "severity": "high",
+      "reason": "Not affected: tar 7.5.22 is a build-time dependency (node-gyp's installer and sqlite3's source-build action), never loaded at run time (static and dynamic checks, see the matching statements in vex/openvex.json). Fixed only in tar 8, which no parent allows yet (sqlite3 ^7.5.10, node-gyp and cacache ^7.4.3).",
+      "owner": "appsec",
+      "accepted": "2026-12-09",
+      "expires": "2027-03-09"
+    },
+    {
       "id": "e46296ef9aab736c",
       "tool": "grype",
       "rule": "GHSA-698v-4r3x-3vcv-vite",
@@ -5941,6 +5996,28 @@
       "expires": "2027-03-08"
     },
     {
+      "id": "c9bc14b584d0709c",
+      "tool": "grype",
+      "rule": "GHSA-6wwr-g865-f46r-tar",
+      "location": "package-lock.json:1 (tar@7.5.22)",
+      "severity": "high",
+      "reason": "Not affected: tar 7.5.22 is a build-time dependency (node-gyp's installer and sqlite3's source-build action), never loaded at run time (static and dynamic checks, see the matching statements in vex/openvex.json). Fixed only in tar 8, which no parent allows yet (sqlite3 ^7.5.10, node-gyp and cacache ^7.4.3).",
+      "owner": "appsec",
+      "accepted": "2026-12-09",
+      "expires": "2027-03-09"
+    },
+    {
+      "id": "60804f7535733d53",
+      "tool": "grype",
+      "rule": "GHSA-72fp-85cc-g945-tar",
+      "location": "package-lock.json:1 (tar@7.5.22)",
+      "severity": "high",
+      "reason": "Not affected: tar 7.5.22 is a build-time dependency (node-gyp's installer and sqlite3's source-build action), never loaded at run time (static and dynamic checks, see the matching statements in vex/openvex.json). Fixed only in tar 8, which no parent allows yet (sqlite3 ^7.5.10, node-gyp and cacache ^7.4.3).",
+      "owner": "appsec",
+      "accepted": "2026-12-09",
+      "expires": "2027-03-09"
+    },
+    {
       "id": "793dd72eba62f0d9",
       "tool": "grype",
       "rule": "GHSA-7c32-79xj-j3jp-tar",
@@ -5961,6 +6038,17 @@
       "owner": "appsec",
       "accepted": "2026-12-08",
       "expires": "2027-03-08"
+    },
+    {
+      "id": "2e6a057582b62452",
+      "tool": "grype",
+      "rule": "GHSA-7c32-79xj-j3jp-tar",
+      "location": "package-lock.json:1 (tar@7.5.22)",
+      "severity": "high",
+      "reason": "Not affected: tar 7.5.22 is a build-time dependency (node-gyp's installer and sqlite3's source-build action), never loaded at run time (static and dynamic checks, see the matching statements in vex/openvex.json). Fixed only in tar 8, which no parent allows yet (sqlite3 ^7.5.10, node-gyp and cacache ^7.4.3).",
+      "owner": "appsec",
+      "accepted": "2026-12-09",
+      "expires": "2027-03-09"
     },
     {
       "id": "35d523bb079b0191",
@@ -6128,6 +6216,17 @@
       "expires": "2027-03-08"
     },
     {
+      "id": "3900fe809c908c0d",
+      "tool": "grype",
+      "rule": "GHSA-9239-v992-p74f-tar",
+      "location": "package-lock.json:1 (tar@7.5.22)",
+      "severity": "high",
+      "reason": "Not affected: tar 7.5.22 is a build-time dependency (node-gyp's installer and sqlite3's source-build action), never loaded at run time (static and dynamic checks, see the matching statements in vex/openvex.json). Fixed only in tar 8, which no parent allows yet (sqlite3 ^7.5.10, node-gyp and cacache ^7.4.3).",
+      "owner": "appsec",
+      "accepted": "2026-12-09",
+      "expires": "2027-03-09"
+    },
+    {
       "id": "aa72f3d3d42d1f5d",
       "tool": "grype",
       "rule": "GHSA-96hv-2xvq-fx4p-ws",
@@ -6137,6 +6236,17 @@
       "owner": "appsec",
       "accepted": "2026-12-08",
       "expires": "2027-03-08"
+    },
+    {
+      "id": "2bd411e678f17d20",
+      "tool": "grype",
+      "rule": "GHSA-98v3-7xjr-fg83-tar",
+      "location": "package-lock.json:1 (tar@7.5.22)",
+      "severity": "high",
+      "reason": "Not affected: tar 7.5.22 is a build-time dependency (node-gyp's installer and sqlite3's source-build action), never loaded at run time (static and dynamic checks, see the matching statements in vex/openvex.json). Fixed only in tar 8, which no parent allows yet (sqlite3 ^7.5.10, node-gyp and cacache ^7.4.3).",
+      "owner": "appsec",
+      "accepted": "2026-12-09",
+      "expires": "2027-03-09"
     },
     {
       "id": "6c57ea6e8065f5e4",
@@ -6181,6 +6291,17 @@
       "owner": "appsec",
       "accepted": "2026-12-08",
       "expires": "2027-03-08"
+    },
+    {
+      "id": "e685cc9385cb92d6",
+      "tool": "grype",
+      "rule": "GHSA-9hmx-4f52-v64x-tar",
+      "location": "package-lock.json:1 (tar@7.5.22)",
+      "severity": "high",
+      "reason": "Not affected: tar 7.5.22 is a build-time dependency (node-gyp's installer and sqlite3's source-build action), never loaded at run time (static and dynamic checks, see the matching statements in vex/openvex.json). Fixed only in tar 8, which no parent allows yet (sqlite3 ^7.5.10, node-gyp and cacache ^7.4.3).",
+      "owner": "appsec",
+      "accepted": "2026-12-09",
+      "expires": "2027-03-09"
     },
     {
       "id": "a07179c8f31f12d3",
@@ -6315,6 +6436,17 @@
       "expires": "2027-03-08"
     },
     {
+      "id": "a052cf9acd9653b3",
+      "tool": "grype",
+      "rule": "GHSA-ffhw-4r4q-5cwv-tar",
+      "location": "package-lock.json:1 (tar@7.5.22)",
+      "severity": "high",
+      "reason": "Not affected: tar 7.5.22 is a build-time dependency (node-gyp's installer and sqlite3's source-build action), never loaded at run time (static and dynamic checks, see the matching statements in vex/openvex.json). Fixed only in tar 8, which no parent allows yet (sqlite3 ^7.5.10, node-gyp and cacache ^7.4.3).",
+      "owner": "appsec",
+      "accepted": "2026-12-09",
+      "expires": "2027-03-09"
+    },
+    {
       "id": "7343461c5ea0fe02",
       "tool": "grype",
       "rule": "GHSA-g8m3-5g58-fq7m-undici",
@@ -6379,6 +6511,17 @@
       "owner": "appsec",
       "accepted": "2026-12-08",
       "expires": "2027-03-08"
+    },
+    {
+      "id": "02035879b4d487c0",
+      "tool": "grype",
+      "rule": "GHSA-gvrf-jx37-rjv5-tar",
+      "location": "package-lock.json:1 (tar@7.5.22)",
+      "severity": "high",
+      "reason": "Not affected: tar 7.5.22 is a build-time dependency (node-gyp's installer and sqlite3's source-build action), never loaded at run time (static and dynamic checks, see the matching statements in vex/openvex.json). Fixed only in tar 8, which no parent allows yet (sqlite3 ^7.5.10, node-gyp and cacache ^7.4.3).",
+      "owner": "appsec",
+      "accepted": "2026-12-09",
+      "expires": "2027-03-09"
     },
     {
       "id": "9e2c18651a8d0f5a",
@@ -6469,6 +6612,17 @@
       "expires": "2027-03-08"
     },
     {
+      "id": "11cf1afd2103f7b5",
+      "tool": "grype",
+      "rule": "GHSA-hqgx-p3r3-2cfg-tar",
+      "location": "package-lock.json:1 (tar@7.5.22)",
+      "severity": "high",
+      "reason": "Not affected: tar 7.5.22 is a build-time dependency (node-gyp's installer and sqlite3's source-build action), never loaded at run time (static and dynamic checks, see the matching statements in vex/openvex.json). Fixed only in tar 8, which no parent allows yet (sqlite3 ^7.5.10, node-gyp and cacache ^7.4.3).",
+      "owner": "appsec",
+      "accepted": "2026-12-09",
+      "expires": "2027-03-09"
+    },
+    {
       "id": "16471064bb34a34d",
       "tool": "grype",
       "rule": "GHSA-j6r3-76f7-8jcv-ip-address",
@@ -6489,6 +6643,17 @@
       "owner": "appsec",
       "accepted": "2026-12-08",
       "expires": "2027-03-08"
+    },
+    {
+      "id": "2872fcd63d010676",
+      "tool": "grype",
+      "rule": "GHSA-jmj2-9c5q-vw73-tar",
+      "location": "package-lock.json:1 (tar@7.5.22)",
+      "severity": "high",
+      "reason": "Not affected: tar 7.5.22 is a build-time dependency (node-gyp's installer and sqlite3's source-build action), never loaded at run time (static and dynamic checks, see the matching statements in vex/openvex.json). Fixed only in tar 8, which no parent allows yet (sqlite3 ^7.5.10, node-gyp and cacache ^7.4.3).",
+      "owner": "appsec",
+      "accepted": "2026-12-09",
+      "expires": "2027-03-09"
     },
     {
       "id": "79aad185753942e3",
@@ -6557,6 +6722,17 @@
       "expires": "2027-03-08"
     },
     {
+      "id": "ea6fb69243b2817e",
+      "tool": "grype",
+      "rule": "GHSA-mhqm-9wj8-w7r4-tar",
+      "location": "package-lock.json:1 (tar@7.5.22)",
+      "severity": "high",
+      "reason": "Not affected: tar 7.5.22 is a build-time dependency (node-gyp's installer and sqlite3's source-build action), never loaded at run time (static and dynamic checks, see the matching statements in vex/openvex.json). Fixed only in tar 8, which no parent allows yet (sqlite3 ^7.5.10, node-gyp and cacache ^7.4.3).",
+      "owner": "appsec",
+      "accepted": "2026-12-09",
+      "expires": "2027-03-09"
+    },
+    {
       "id": "c7d0ea9fbc6486b8",
       "tool": "grype",
       "rule": "GHSA-mpg7-vg3p-wc3m-tar",
@@ -6579,6 +6755,17 @@
       "expires": "2027-03-08"
     },
     {
+      "id": "bfe87442d5dfbd8c",
+      "tool": "grype",
+      "rule": "GHSA-mpg7-vg3p-wc3m-tar",
+      "location": "package-lock.json:1 (tar@7.5.22)",
+      "severity": "high",
+      "reason": "Not affected: tar 7.5.22 is a build-time dependency (node-gyp's installer and sqlite3's source-build action), never loaded at run time (static and dynamic checks, see the matching statements in vex/openvex.json). Fixed only in tar 8, which no parent allows yet (sqlite3 ^7.5.10, node-gyp and cacache ^7.4.3).",
+      "owner": "appsec",
+      "accepted": "2026-12-09",
+      "expires": "2027-03-09"
+    },
+    {
       "id": "1b069c9004a004e9",
       "tool": "grype",
       "rule": "GHSA-p88m-4jfj-68fv-undici",
@@ -6599,6 +6786,28 @@
       "owner": "appsec",
       "accepted": "2026-12-08",
       "expires": "2027-03-08"
+    },
+    {
+      "id": "9879313063f1ea6c",
+      "tool": "grype",
+      "rule": "GHSA-p96f-8xj2-g85p-tar",
+      "location": "package-lock.json:1 (tar@7.5.22)",
+      "severity": "medium",
+      "reason": "Not affected: tar 7.5.22 is a build-time dependency (node-gyp's installer and sqlite3's source-build action), never loaded at run time (static and dynamic checks, see the matching statements in vex/openvex.json). Fixed only in tar 8, which no parent allows yet (sqlite3 ^7.5.10, node-gyp and cacache ^7.4.3).",
+      "owner": "appsec",
+      "accepted": "2026-12-09",
+      "expires": "2027-03-09"
+    },
+    {
+      "id": "4268e661626d8489",
+      "tool": "grype",
+      "rule": "GHSA-ph3c-p786-j4rp-tar",
+      "location": "package-lock.json:1 (tar@7.5.22)",
+      "severity": "high",
+      "reason": "Not affected: tar 7.5.22 is a build-time dependency (node-gyp's installer and sqlite3's source-build action), never loaded at run time (static and dynamic checks, see the matching statements in vex/openvex.json). Fixed only in tar 8, which no parent allows yet (sqlite3 ^7.5.10, node-gyp and cacache ^7.4.3).",
+      "owner": "appsec",
+      "accepted": "2026-12-09",
+      "expires": "2027-03-09"
     },
     {
       "id": "0f033333332ede53",
@@ -6709,6 +6918,17 @@
       "owner": "appsec",
       "accepted": "2026-12-08",
       "expires": "2027-03-08"
+    },
+    {
+      "id": "2bb91dabef73168d",
+      "tool": "grype",
+      "rule": "GHSA-qv2w-fc3h-pm27-tar",
+      "location": "package-lock.json:1 (tar@7.5.22)",
+      "severity": "high",
+      "reason": "Not affected: tar 7.5.22 is a build-time dependency (node-gyp's installer and sqlite3's source-build action), never loaded at run time (static and dynamic checks, see the matching statements in vex/openvex.json). Fixed only in tar 8, which no parent allows yet (sqlite3 ^7.5.10, node-gyp and cacache ^7.4.3).",
+      "owner": "appsec",
+      "accepted": "2026-12-09",
+      "expires": "2027-03-09"
     },
     {
       "id": "a222bfcf253d34dd",
@@ -6830,6 +7050,17 @@
       "owner": "appsec",
       "accepted": "2026-12-08",
       "expires": "2027-03-08"
+    },
+    {
+      "id": "937689b4e28c87d3",
+      "tool": "grype",
+      "rule": "GHSA-rgjp-p5j7-w36x-tar",
+      "location": "package-lock.json:1 (tar@7.5.22)",
+      "severity": "high",
+      "reason": "Not affected: tar 7.5.22 is a build-time dependency (node-gyp's installer and sqlite3's source-build action), never loaded at run time (static and dynamic checks, see the matching statements in vex/openvex.json). Fixed only in tar 8, which no parent allows yet (sqlite3 ^7.5.10, node-gyp and cacache ^7.4.3).",
+      "owner": "appsec",
+      "accepted": "2026-12-09",
+      "expires": "2027-03-09"
     },
     {
       "id": "02a5ea7885ff6a37",
@@ -7140,6 +7371,17 @@
       "expires": "2027-03-08"
     },
     {
+      "id": "36f98cbf0949348e",
+      "tool": "grype",
+      "rule": "GHSA-wpwg-r92p-fjjh-tar",
+      "location": "package-lock.json:1 (tar@7.5.22)",
+      "severity": "high",
+      "reason": "Not affected: tar 7.5.22 is a build-time dependency (node-gyp's installer and sqlite3's source-build action), never loaded at run time (static and dynamic checks, see the matching statements in vex/openvex.json). Fixed only in tar 8, which no parent allows yet (sqlite3 ^7.5.10, node-gyp and cacache ^7.4.3).",
+      "owner": "appsec",
+      "accepted": "2026-12-09",
+      "expires": "2027-03-09"
+    },
+    {
       "id": "1aeebaef08e75817",
       "tool": "grype",
       "rule": "GHSA-x5fp-wj9c-mxmx-qs",
@@ -7215,6 +7457,17 @@
       "owner": "appsec",
       "accepted": "2026-12-08",
       "expires": "2027-03-08"
+    },
+    {
+      "id": "ca4552d4d8e65118",
+      "tool": "grype",
+      "rule": "GHSA-xm6h-2993-3ch9-tar",
+      "location": "package-lock.json:1 (tar@7.5.22)",
+      "severity": "high",
+      "reason": "Not affected: tar 7.5.22 is a build-time dependency (node-gyp's installer and sqlite3's source-build action), never loaded at run time (static and dynamic checks, see the matching statements in vex/openvex.json). Fixed only in tar 8, which no parent allows yet (sqlite3 ^7.5.10, node-gyp and cacache ^7.4.3).",
+      "owner": "appsec",
+      "accepted": "2026-12-09",
+      "expires": "2027-03-09"
     },
     {
       "id": "84680aa52d44cbab",

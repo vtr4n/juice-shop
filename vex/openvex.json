@@ -3,8 +3,8 @@
   "@id": "https://github.com/vtr4n/appsec-lab-2026/vex/openvex.json",
   "author": "appsec-lab",
   "role": "Document author",
-  "timestamp": "2026-12-09T13:00:00Z",
-  "version": 3,
+  "timestamp": "2026-12-09T18:30:00Z",
+  "version": 4,
   "statements": [
     {
       "vulnerability": {
@@ -119,6 +119,512 @@
       "justification": "vulnerable_code_not_in_execute_path",
       "impact_statement": "The vulnerable functions are regcomp and regexec. Neither node nor the sqlite3 module imports them; JavaScript regular expressions run in V8's own engine. Checked on the image built from the fork (ghcr.io/vtr4n/juice-shop@sha256:c8bcbf3341cc, 2026-12-09): the only executable is /nodejs/bin/node, run as non-root user 65532, with no shell; no file in the image is setuid or setgid or has file capabilities; the environment sets only PATH and SSL_CERT_FILE; no locale data is installed (/usr/lib/locale is absent). Of the libc functions involved, node imports only setlocale (readelf --dyn-syms), and the only native module, sqlite3, imports none of them. The statement names the exact libc6 version, so another libc6 brings the finding back for review.",
       "timestamp": "2026-12-09T13:00:00Z"
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2026-140252",
+        "aliases": [
+          "GHSA-25mm-r35j-6hgm"
+        ]
+      },
+      "products": [
+        {
+          "@id": "pkg:oci/juice-shop?repository_url=ghcr.io/vtr4n/juice-shop",
+          "subcomponents": [
+            {
+              "@id": "pkg:npm/tar@7.5.22"
+            }
+          ]
+        }
+      ],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_in_execute_path",
+      "impact_statement": "tar is installed in the image but never loaded at run time. Static check on the image built from this repository (ghcr.io/vtr4n/juice-shop@sha256:984d80df68cc, commit 8c40b49, 2026-12-09): the only copy is node_modules/tar 7.5.22, and the only files that load it are build tools: node-gyp's installer (lib/install.js; nothing in the application loads node-gyp) and sqlite3/deps/extract.js, run only as a build action of sqlite3.gyp (building SQLite from source); cacache declares tar but never loads it; sqlite3's run-time code (lib/sqlite3.js, sqlite3-binding.js) loads only path, events, bindings and its compiled module. Dynamic check: the application run with a module-load trace and exercised (search, login, basket, file uploads incl. ZIP handling through unzipper, checkout with the order PDF through pdfkit, the B2B order) loaded 248 packages, including sqlite3, bindings, pdfkit and unzipper, and never tar, node-gyp or cacache. Remaining risk is at build time, where prebuild-install and node-gyp unpack downloaded archives: a supply-chain question, not a run-time one. The fix is tar 8.0.0, which no parent allows yet (sqlite3 ^7.5.10, node-gyp and cacache ^7.4.3). The statement names the exact tar version, so another version brings the finding back for review.",
+      "timestamp": "2026-12-09T18:30:00Z"
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2026-140118",
+        "aliases": [
+          "GHSA-343g-5v7x-x325"
+        ]
+      },
+      "products": [
+        {
+          "@id": "pkg:oci/juice-shop?repository_url=ghcr.io/vtr4n/juice-shop",
+          "subcomponents": [
+            {
+              "@id": "pkg:npm/tar@7.5.22"
+            }
+          ]
+        }
+      ],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_in_execute_path",
+      "impact_statement": "tar is installed in the image but never loaded at run time. Static check on the image built from this repository (ghcr.io/vtr4n/juice-shop@sha256:984d80df68cc, commit 8c40b49, 2026-12-09): the only copy is node_modules/tar 7.5.22, and the only files that load it are build tools: node-gyp's installer (lib/install.js; nothing in the application loads node-gyp) and sqlite3/deps/extract.js, run only as a build action of sqlite3.gyp (building SQLite from source); cacache declares tar but never loads it; sqlite3's run-time code (lib/sqlite3.js, sqlite3-binding.js) loads only path, events, bindings and its compiled module. Dynamic check: the application run with a module-load trace and exercised (search, login, basket, file uploads incl. ZIP handling through unzipper, checkout with the order PDF through pdfkit, the B2B order) loaded 248 packages, including sqlite3, bindings, pdfkit and unzipper, and never tar, node-gyp or cacache. Remaining risk is at build time, where prebuild-install and node-gyp unpack downloaded archives: a supply-chain question, not a run-time one. The fix is tar 8.0.0, which no parent allows yet (sqlite3 ^7.5.10, node-gyp and cacache ^7.4.3). The statement names the exact tar version, so another version brings the finding back for review.",
+      "timestamp": "2026-12-09T18:30:00Z"
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2026-140250",
+        "aliases": [
+          "GHSA-3wwj-8j6r-q339"
+        ]
+      },
+      "products": [
+        {
+          "@id": "pkg:oci/juice-shop?repository_url=ghcr.io/vtr4n/juice-shop",
+          "subcomponents": [
+            {
+              "@id": "pkg:npm/tar@7.5.22"
+            }
+          ]
+        }
+      ],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_in_execute_path",
+      "impact_statement": "tar is installed in the image but never loaded at run time. Static check on the image built from this repository (ghcr.io/vtr4n/juice-shop@sha256:984d80df68cc, commit 8c40b49, 2026-12-09): the only copy is node_modules/tar 7.5.22, and the only files that load it are build tools: node-gyp's installer (lib/install.js; nothing in the application loads node-gyp) and sqlite3/deps/extract.js, run only as a build action of sqlite3.gyp (building SQLite from source); cacache declares tar but never loads it; sqlite3's run-time code (lib/sqlite3.js, sqlite3-binding.js) loads only path, events, bindings and its compiled module. Dynamic check: the application run with a module-load trace and exercised (search, login, basket, file uploads incl. ZIP handling through unzipper, checkout with the order PDF through pdfkit, the B2B order) loaded 248 packages, including sqlite3, bindings, pdfkit and unzipper, and never tar, node-gyp or cacache. Remaining risk is at build time, where prebuild-install and node-gyp unpack downloaded archives: a supply-chain question, not a run-time one. The fix is tar 8.0.0, which no parent allows yet (sqlite3 ^7.5.10, node-gyp and cacache ^7.4.3). The statement names the exact tar version, so another version brings the finding back for review.",
+      "timestamp": "2026-12-09T18:30:00Z"
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2026-140249",
+        "aliases": [
+          "GHSA-4pf9-5fpx-xmr6"
+        ]
+      },
+      "products": [
+        {
+          "@id": "pkg:oci/juice-shop?repository_url=ghcr.io/vtr4n/juice-shop",
+          "subcomponents": [
+            {
+              "@id": "pkg:npm/tar@7.5.22"
+            }
+          ]
+        }
+      ],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_in_execute_path",
+      "impact_statement": "tar is installed in the image but never loaded at run time. Static check on the image built from this repository (ghcr.io/vtr4n/juice-shop@sha256:984d80df68cc, commit 8c40b49, 2026-12-09): the only copy is node_modules/tar 7.5.22, and the only files that load it are build tools: node-gyp's installer (lib/install.js; nothing in the application loads node-gyp) and sqlite3/deps/extract.js, run only as a build action of sqlite3.gyp (building SQLite from source); cacache declares tar but never loads it; sqlite3's run-time code (lib/sqlite3.js, sqlite3-binding.js) loads only path, events, bindings and its compiled module. Dynamic check: the application run with a module-load trace and exercised (search, login, basket, file uploads incl. ZIP handling through unzipper, checkout with the order PDF through pdfkit, the B2B order) loaded 248 packages, including sqlite3, bindings, pdfkit and unzipper, and never tar, node-gyp or cacache. Remaining risk is at build time, where prebuild-install and node-gyp unpack downloaded archives: a supply-chain question, not a run-time one. The fix is tar 8.0.0, which no parent allows yet (sqlite3 ^7.5.10, node-gyp and cacache ^7.4.3). The statement names the exact tar version, so another version brings the finding back for review.",
+      "timestamp": "2026-12-09T18:30:00Z"
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2026-140119",
+        "aliases": [
+          "GHSA-5qxq-cgm8-6j7r"
+        ]
+      },
+      "products": [
+        {
+          "@id": "pkg:oci/juice-shop?repository_url=ghcr.io/vtr4n/juice-shop",
+          "subcomponents": [
+            {
+              "@id": "pkg:npm/tar@7.5.22"
+            }
+          ]
+        }
+      ],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_in_execute_path",
+      "impact_statement": "tar is installed in the image but never loaded at run time. Static check on the image built from this repository (ghcr.io/vtr4n/juice-shop@sha256:984d80df68cc, commit 8c40b49, 2026-12-09): the only copy is node_modules/tar 7.5.22, and the only files that load it are build tools: node-gyp's installer (lib/install.js; nothing in the application loads node-gyp) and sqlite3/deps/extract.js, run only as a build action of sqlite3.gyp (building SQLite from source); cacache declares tar but never loads it; sqlite3's run-time code (lib/sqlite3.js, sqlite3-binding.js) loads only path, events, bindings and its compiled module. Dynamic check: the application run with a module-load trace and exercised (search, login, basket, file uploads incl. ZIP handling through unzipper, checkout with the order PDF through pdfkit, the B2B order) loaded 248 packages, including sqlite3, bindings, pdfkit and unzipper, and never tar, node-gyp or cacache. Remaining risk is at build time, where prebuild-install and node-gyp unpack downloaded archives: a supply-chain question, not a run-time one. The fix is tar 8.0.0, which no parent allows yet (sqlite3 ^7.5.10, node-gyp and cacache ^7.4.3). The statement names the exact tar version, so another version brings the finding back for review.",
+      "timestamp": "2026-12-09T18:30:00Z"
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2026-140248",
+        "aliases": [
+          "GHSA-6wwr-g865-f46r"
+        ]
+      },
+      "products": [
+        {
+          "@id": "pkg:oci/juice-shop?repository_url=ghcr.io/vtr4n/juice-shop",
+          "subcomponents": [
+            {
+              "@id": "pkg:npm/tar@7.5.22"
+            }
+          ]
+        }
+      ],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_in_execute_path",
+      "impact_statement": "tar is installed in the image but never loaded at run time. Static check on the image built from this repository (ghcr.io/vtr4n/juice-shop@sha256:984d80df68cc, commit 8c40b49, 2026-12-09): the only copy is node_modules/tar 7.5.22, and the only files that load it are build tools: node-gyp's installer (lib/install.js; nothing in the application loads node-gyp) and sqlite3/deps/extract.js, run only as a build action of sqlite3.gyp (building SQLite from source); cacache declares tar but never loads it; sqlite3's run-time code (lib/sqlite3.js, sqlite3-binding.js) loads only path, events, bindings and its compiled module. Dynamic check: the application run with a module-load trace and exercised (search, login, basket, file uploads incl. ZIP handling through unzipper, checkout with the order PDF through pdfkit, the B2B order) loaded 248 packages, including sqlite3, bindings, pdfkit and unzipper, and never tar, node-gyp or cacache. Remaining risk is at build time, where prebuild-install and node-gyp unpack downloaded archives: a supply-chain question, not a run-time one. The fix is tar 8.0.0, which no parent allows yet (sqlite3 ^7.5.10, node-gyp and cacache ^7.4.3). The statement names the exact tar version, so another version brings the finding back for review.",
+      "timestamp": "2026-12-09T18:30:00Z"
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2026-140241",
+        "aliases": [
+          "GHSA-72fp-85cc-g945"
+        ]
+      },
+      "products": [
+        {
+          "@id": "pkg:oci/juice-shop?repository_url=ghcr.io/vtr4n/juice-shop",
+          "subcomponents": [
+            {
+              "@id": "pkg:npm/tar@7.5.22"
+            }
+          ]
+        }
+      ],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_in_execute_path",
+      "impact_statement": "tar is installed in the image but never loaded at run time. Static check on the image built from this repository (ghcr.io/vtr4n/juice-shop@sha256:984d80df68cc, commit 8c40b49, 2026-12-09): the only copy is node_modules/tar 7.5.22, and the only files that load it are build tools: node-gyp's installer (lib/install.js; nothing in the application loads node-gyp) and sqlite3/deps/extract.js, run only as a build action of sqlite3.gyp (building SQLite from source); cacache declares tar but never loads it; sqlite3's run-time code (lib/sqlite3.js, sqlite3-binding.js) loads only path, events, bindings and its compiled module. Dynamic check: the application run with a module-load trace and exercised (search, login, basket, file uploads incl. ZIP handling through unzipper, checkout with the order PDF through pdfkit, the B2B order) loaded 248 packages, including sqlite3, bindings, pdfkit and unzipper, and never tar, node-gyp or cacache. Remaining risk is at build time, where prebuild-install and node-gyp unpack downloaded archives: a supply-chain question, not a run-time one. The fix is tar 8.0.0, which no parent allows yet (sqlite3 ^7.5.10, node-gyp and cacache ^7.4.3). The statement names the exact tar version, so another version brings the finding back for review.",
+      "timestamp": "2026-12-09T18:30:00Z"
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2026-140240",
+        "aliases": [
+          "GHSA-7c32-79xj-j3jp"
+        ]
+      },
+      "products": [
+        {
+          "@id": "pkg:oci/juice-shop?repository_url=ghcr.io/vtr4n/juice-shop",
+          "subcomponents": [
+            {
+              "@id": "pkg:npm/tar@7.5.22"
+            }
+          ]
+        }
+      ],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_in_execute_path",
+      "impact_statement": "tar is installed in the image but never loaded at run time. Static check on the image built from this repository (ghcr.io/vtr4n/juice-shop@sha256:984d80df68cc, commit 8c40b49, 2026-12-09): the only copy is node_modules/tar 7.5.22, and the only files that load it are build tools: node-gyp's installer (lib/install.js; nothing in the application loads node-gyp) and sqlite3/deps/extract.js, run only as a build action of sqlite3.gyp (building SQLite from source); cacache declares tar but never loads it; sqlite3's run-time code (lib/sqlite3.js, sqlite3-binding.js) loads only path, events, bindings and its compiled module. Dynamic check: the application run with a module-load trace and exercised (search, login, basket, file uploads incl. ZIP handling through unzipper, checkout with the order PDF through pdfkit, the B2B order) loaded 248 packages, including sqlite3, bindings, pdfkit and unzipper, and never tar, node-gyp or cacache. Remaining risk is at build time, where prebuild-install and node-gyp unpack downloaded archives: a supply-chain question, not a run-time one. The fix is tar 8.0.0, which no parent allows yet (sqlite3 ^7.5.10, node-gyp and cacache ^7.4.3). The statement names the exact tar version, so another version brings the finding back for review.",
+      "timestamp": "2026-12-09T18:30:00Z"
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2026-140229",
+        "aliases": [
+          "GHSA-9239-v992-p74f"
+        ]
+      },
+      "products": [
+        {
+          "@id": "pkg:oci/juice-shop?repository_url=ghcr.io/vtr4n/juice-shop",
+          "subcomponents": [
+            {
+              "@id": "pkg:npm/tar@7.5.22"
+            }
+          ]
+        }
+      ],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_in_execute_path",
+      "impact_statement": "tar is installed in the image but never loaded at run time. Static check on the image built from this repository (ghcr.io/vtr4n/juice-shop@sha256:984d80df68cc, commit 8c40b49, 2026-12-09): the only copy is node_modules/tar 7.5.22, and the only files that load it are build tools: node-gyp's installer (lib/install.js; nothing in the application loads node-gyp) and sqlite3/deps/extract.js, run only as a build action of sqlite3.gyp (building SQLite from source); cacache declares tar but never loads it; sqlite3's run-time code (lib/sqlite3.js, sqlite3-binding.js) loads only path, events, bindings and its compiled module. Dynamic check: the application run with a module-load trace and exercised (search, login, basket, file uploads incl. ZIP handling through unzipper, checkout with the order PDF through pdfkit, the B2B order) loaded 248 packages, including sqlite3, bindings, pdfkit and unzipper, and never tar, node-gyp or cacache. Remaining risk is at build time, where prebuild-install and node-gyp unpack downloaded archives: a supply-chain question, not a run-time one. The fix is tar 8.0.0, which no parent allows yet (sqlite3 ^7.5.10, node-gyp and cacache ^7.4.3). The statement names the exact tar version, so another version brings the finding back for review.",
+      "timestamp": "2026-12-09T18:30:00Z"
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2026-140251",
+        "aliases": [
+          "GHSA-98v3-7xjr-fg83"
+        ]
+      },
+      "products": [
+        {
+          "@id": "pkg:oci/juice-shop?repository_url=ghcr.io/vtr4n/juice-shop",
+          "subcomponents": [
+            {
+              "@id": "pkg:npm/tar@7.5.22"
+            }
+          ]
+        }
+      ],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_in_execute_path",
+      "impact_statement": "tar is installed in the image but never loaded at run time. Static check on the image built from this repository (ghcr.io/vtr4n/juice-shop@sha256:984d80df68cc, commit 8c40b49, 2026-12-09): the only copy is node_modules/tar 7.5.22, and the only files that load it are build tools: node-gyp's installer (lib/install.js; nothing in the application loads node-gyp) and sqlite3/deps/extract.js, run only as a build action of sqlite3.gyp (building SQLite from source); cacache declares tar but never loads it; sqlite3's run-time code (lib/sqlite3.js, sqlite3-binding.js) loads only path, events, bindings and its compiled module. Dynamic check: the application run with a module-load trace and exercised (search, login, basket, file uploads incl. ZIP handling through unzipper, checkout with the order PDF through pdfkit, the B2B order) loaded 248 packages, including sqlite3, bindings, pdfkit and unzipper, and never tar, node-gyp or cacache. Remaining risk is at build time, where prebuild-install and node-gyp unpack downloaded archives: a supply-chain question, not a run-time one. The fix is tar 8.0.0, which no parent allows yet (sqlite3 ^7.5.10, node-gyp and cacache ^7.4.3). The statement names the exact tar version, so another version brings the finding back for review.",
+      "timestamp": "2026-12-09T18:30:00Z"
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2026-140231",
+        "aliases": [
+          "GHSA-9hmx-4f52-v64x"
+        ]
+      },
+      "products": [
+        {
+          "@id": "pkg:oci/juice-shop?repository_url=ghcr.io/vtr4n/juice-shop",
+          "subcomponents": [
+            {
+              "@id": "pkg:npm/tar@7.5.22"
+            }
+          ]
+        }
+      ],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_in_execute_path",
+      "impact_statement": "tar is installed in the image but never loaded at run time. Static check on the image built from this repository (ghcr.io/vtr4n/juice-shop@sha256:984d80df68cc, commit 8c40b49, 2026-12-09): the only copy is node_modules/tar 7.5.22, and the only files that load it are build tools: node-gyp's installer (lib/install.js; nothing in the application loads node-gyp) and sqlite3/deps/extract.js, run only as a build action of sqlite3.gyp (building SQLite from source); cacache declares tar but never loads it; sqlite3's run-time code (lib/sqlite3.js, sqlite3-binding.js) loads only path, events, bindings and its compiled module. Dynamic check: the application run with a module-load trace and exercised (search, login, basket, file uploads incl. ZIP handling through unzipper, checkout with the order PDF through pdfkit, the B2B order) loaded 248 packages, including sqlite3, bindings, pdfkit and unzipper, and never tar, node-gyp or cacache. Remaining risk is at build time, where prebuild-install and node-gyp unpack downloaded archives: a supply-chain question, not a run-time one. The fix is tar 8.0.0, which no parent allows yet (sqlite3 ^7.5.10, node-gyp and cacache ^7.4.3). The statement names the exact tar version, so another version brings the finding back for review.",
+      "timestamp": "2026-12-09T18:30:00Z"
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2026-140239",
+        "aliases": [
+          "GHSA-ffhw-4r4q-5cwv"
+        ]
+      },
+      "products": [
+        {
+          "@id": "pkg:oci/juice-shop?repository_url=ghcr.io/vtr4n/juice-shop",
+          "subcomponents": [
+            {
+              "@id": "pkg:npm/tar@7.5.22"
+            }
+          ]
+        }
+      ],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_in_execute_path",
+      "impact_statement": "tar is installed in the image but never loaded at run time. Static check on the image built from this repository (ghcr.io/vtr4n/juice-shop@sha256:984d80df68cc, commit 8c40b49, 2026-12-09): the only copy is node_modules/tar 7.5.22, and the only files that load it are build tools: node-gyp's installer (lib/install.js; nothing in the application loads node-gyp) and sqlite3/deps/extract.js, run only as a build action of sqlite3.gyp (building SQLite from source); cacache declares tar but never loads it; sqlite3's run-time code (lib/sqlite3.js, sqlite3-binding.js) loads only path, events, bindings and its compiled module. Dynamic check: the application run with a module-load trace and exercised (search, login, basket, file uploads incl. ZIP handling through unzipper, checkout with the order PDF through pdfkit, the B2B order) loaded 248 packages, including sqlite3, bindings, pdfkit and unzipper, and never tar, node-gyp or cacache. Remaining risk is at build time, where prebuild-install and node-gyp unpack downloaded archives: a supply-chain question, not a run-time one. The fix is tar 8.0.0, which no parent allows yet (sqlite3 ^7.5.10, node-gyp and cacache ^7.4.3). The statement names the exact tar version, so another version brings the finding back for review.",
+      "timestamp": "2026-12-09T18:30:00Z"
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2026-140247",
+        "aliases": [
+          "GHSA-gvrf-jx37-rjv5"
+        ]
+      },
+      "products": [
+        {
+          "@id": "pkg:oci/juice-shop?repository_url=ghcr.io/vtr4n/juice-shop",
+          "subcomponents": [
+            {
+              "@id": "pkg:npm/tar@7.5.22"
+            }
+          ]
+        }
+      ],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_in_execute_path",
+      "impact_statement": "tar is installed in the image but never loaded at run time. Static check on the image built from this repository (ghcr.io/vtr4n/juice-shop@sha256:984d80df68cc, commit 8c40b49, 2026-12-09): the only copy is node_modules/tar 7.5.22, and the only files that load it are build tools: node-gyp's installer (lib/install.js; nothing in the application loads node-gyp) and sqlite3/deps/extract.js, run only as a build action of sqlite3.gyp (building SQLite from source); cacache declares tar but never loads it; sqlite3's run-time code (lib/sqlite3.js, sqlite3-binding.js) loads only path, events, bindings and its compiled module. Dynamic check: the application run with a module-load trace and exercised (search, login, basket, file uploads incl. ZIP handling through unzipper, checkout with the order PDF through pdfkit, the B2B order) loaded 248 packages, including sqlite3, bindings, pdfkit and unzipper, and never tar, node-gyp or cacache. Remaining risk is at build time, where prebuild-install and node-gyp unpack downloaded archives: a supply-chain question, not a run-time one. The fix is tar 8.0.0, which no parent allows yet (sqlite3 ^7.5.10, node-gyp and cacache ^7.4.3). The statement names the exact tar version, so another version brings the finding back for review.",
+      "timestamp": "2026-12-09T18:30:00Z"
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2026-140246",
+        "aliases": [
+          "GHSA-hqgx-p3r3-2cfg"
+        ]
+      },
+      "products": [
+        {
+          "@id": "pkg:oci/juice-shop?repository_url=ghcr.io/vtr4n/juice-shop",
+          "subcomponents": [
+            {
+              "@id": "pkg:npm/tar@7.5.22"
+            }
+          ]
+        }
+      ],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_in_execute_path",
+      "impact_statement": "tar is installed in the image but never loaded at run time. Static check on the image built from this repository (ghcr.io/vtr4n/juice-shop@sha256:984d80df68cc, commit 8c40b49, 2026-12-09): the only copy is node_modules/tar 7.5.22, and the only files that load it are build tools: node-gyp's installer (lib/install.js; nothing in the application loads node-gyp) and sqlite3/deps/extract.js, run only as a build action of sqlite3.gyp (building SQLite from source); cacache declares tar but never loads it; sqlite3's run-time code (lib/sqlite3.js, sqlite3-binding.js) loads only path, events, bindings and its compiled module. Dynamic check: the application run with a module-load trace and exercised (search, login, basket, file uploads incl. ZIP handling through unzipper, checkout with the order PDF through pdfkit, the B2B order) loaded 248 packages, including sqlite3, bindings, pdfkit and unzipper, and never tar, node-gyp or cacache. Remaining risk is at build time, where prebuild-install and node-gyp unpack downloaded archives: a supply-chain question, not a run-time one. The fix is tar 8.0.0, which no parent allows yet (sqlite3 ^7.5.10, node-gyp and cacache ^7.4.3). The statement names the exact tar version, so another version brings the finding back for review.",
+      "timestamp": "2026-12-09T18:30:00Z"
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2026-140245",
+        "aliases": [
+          "GHSA-jmj2-9c5q-vw73"
+        ]
+      },
+      "products": [
+        {
+          "@id": "pkg:oci/juice-shop?repository_url=ghcr.io/vtr4n/juice-shop",
+          "subcomponents": [
+            {
+              "@id": "pkg:npm/tar@7.5.22"
+            }
+          ]
+        }
+      ],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_in_execute_path",
+      "impact_statement": "tar is installed in the image but never loaded at run time. Static check on the image built from this repository (ghcr.io/vtr4n/juice-shop@sha256:984d80df68cc, commit 8c40b49, 2026-12-09): the only copy is node_modules/tar 7.5.22, and the only files that load it are build tools: node-gyp's installer (lib/install.js; nothing in the application loads node-gyp) and sqlite3/deps/extract.js, run only as a build action of sqlite3.gyp (building SQLite from source); cacache declares tar but never loads it; sqlite3's run-time code (lib/sqlite3.js, sqlite3-binding.js) loads only path, events, bindings and its compiled module. Dynamic check: the application run with a module-load trace and exercised (search, login, basket, file uploads incl. ZIP handling through unzipper, checkout with the order PDF through pdfkit, the B2B order) loaded 248 packages, including sqlite3, bindings, pdfkit and unzipper, and never tar, node-gyp or cacache. Remaining risk is at build time, where prebuild-install and node-gyp unpack downloaded archives: a supply-chain question, not a run-time one. The fix is tar 8.0.0, which no parent allows yet (sqlite3 ^7.5.10, node-gyp and cacache ^7.4.3). The statement names the exact tar version, so another version brings the finding back for review.",
+      "timestamp": "2026-12-09T18:30:00Z"
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2026-140244",
+        "aliases": [
+          "GHSA-mhqm-9wj8-w7r4"
+        ]
+      },
+      "products": [
+        {
+          "@id": "pkg:oci/juice-shop?repository_url=ghcr.io/vtr4n/juice-shop",
+          "subcomponents": [
+            {
+              "@id": "pkg:npm/tar@7.5.22"
+            }
+          ]
+        }
+      ],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_in_execute_path",
+      "impact_statement": "tar is installed in the image but never loaded at run time. Static check on the image built from this repository (ghcr.io/vtr4n/juice-shop@sha256:984d80df68cc, commit 8c40b49, 2026-12-09): the only copy is node_modules/tar 7.5.22, and the only files that load it are build tools: node-gyp's installer (lib/install.js; nothing in the application loads node-gyp) and sqlite3/deps/extract.js, run only as a build action of sqlite3.gyp (building SQLite from source); cacache declares tar but never loads it; sqlite3's run-time code (lib/sqlite3.js, sqlite3-binding.js) loads only path, events, bindings and its compiled module. Dynamic check: the application run with a module-load trace and exercised (search, login, basket, file uploads incl. ZIP handling through unzipper, checkout with the order PDF through pdfkit, the B2B order) loaded 248 packages, including sqlite3, bindings, pdfkit and unzipper, and never tar, node-gyp or cacache. Remaining risk is at build time, where prebuild-install and node-gyp unpack downloaded archives: a supply-chain question, not a run-time one. The fix is tar 8.0.0, which no parent allows yet (sqlite3 ^7.5.10, node-gyp and cacache ^7.4.3). The statement names the exact tar version, so another version brings the finding back for review.",
+      "timestamp": "2026-12-09T18:30:00Z"
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2026-140238",
+        "aliases": [
+          "GHSA-mpg7-vg3p-wc3m"
+        ]
+      },
+      "products": [
+        {
+          "@id": "pkg:oci/juice-shop?repository_url=ghcr.io/vtr4n/juice-shop",
+          "subcomponents": [
+            {
+              "@id": "pkg:npm/tar@7.5.22"
+            }
+          ]
+        }
+      ],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_in_execute_path",
+      "impact_statement": "tar is installed in the image but never loaded at run time. Static check on the image built from this repository (ghcr.io/vtr4n/juice-shop@sha256:984d80df68cc, commit 8c40b49, 2026-12-09): the only copy is node_modules/tar 7.5.22, and the only files that load it are build tools: node-gyp's installer (lib/install.js; nothing in the application loads node-gyp) and sqlite3/deps/extract.js, run only as a build action of sqlite3.gyp (building SQLite from source); cacache declares tar but never loads it; sqlite3's run-time code (lib/sqlite3.js, sqlite3-binding.js) loads only path, events, bindings and its compiled module. Dynamic check: the application run with a module-load trace and exercised (search, login, basket, file uploads incl. ZIP handling through unzipper, checkout with the order PDF through pdfkit, the B2B order) loaded 248 packages, including sqlite3, bindings, pdfkit and unzipper, and never tar, node-gyp or cacache. Remaining risk is at build time, where prebuild-install and node-gyp unpack downloaded archives: a supply-chain question, not a run-time one. The fix is tar 8.0.0, which no parent allows yet (sqlite3 ^7.5.10, node-gyp and cacache ^7.4.3). The statement names the exact tar version, so another version brings the finding back for review.",
+      "timestamp": "2026-12-09T18:30:00Z"
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2026-140237",
+        "aliases": [
+          "GHSA-p96f-8xj2-g85p"
+        ]
+      },
+      "products": [
+        {
+          "@id": "pkg:oci/juice-shop?repository_url=ghcr.io/vtr4n/juice-shop",
+          "subcomponents": [
+            {
+              "@id": "pkg:npm/tar@7.5.22"
+            }
+          ]
+        }
+      ],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_in_execute_path",
+      "impact_statement": "tar is installed in the image but never loaded at run time. Static check on the image built from this repository (ghcr.io/vtr4n/juice-shop@sha256:984d80df68cc, commit 8c40b49, 2026-12-09): the only copy is node_modules/tar 7.5.22, and the only files that load it are build tools: node-gyp's installer (lib/install.js; nothing in the application loads node-gyp) and sqlite3/deps/extract.js, run only as a build action of sqlite3.gyp (building SQLite from source); cacache declares tar but never loads it; sqlite3's run-time code (lib/sqlite3.js, sqlite3-binding.js) loads only path, events, bindings and its compiled module. Dynamic check: the application run with a module-load trace and exercised (search, login, basket, file uploads incl. ZIP handling through unzipper, checkout with the order PDF through pdfkit, the B2B order) loaded 248 packages, including sqlite3, bindings, pdfkit and unzipper, and never tar, node-gyp or cacache. Remaining risk is at build time, where prebuild-install and node-gyp unpack downloaded archives: a supply-chain question, not a run-time one. The fix is tar 8.0.0, which no parent allows yet (sqlite3 ^7.5.10, node-gyp and cacache ^7.4.3). The statement names the exact tar version, so another version brings the finding back for review.",
+      "timestamp": "2026-12-09T18:30:00Z"
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2026-140242",
+        "aliases": [
+          "GHSA-ph3c-p786-j4rp"
+        ]
+      },
+      "products": [
+        {
+          "@id": "pkg:oci/juice-shop?repository_url=ghcr.io/vtr4n/juice-shop",
+          "subcomponents": [
+            {
+              "@id": "pkg:npm/tar@7.5.22"
+            }
+          ]
+        }
+      ],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_in_execute_path",
+      "impact_statement": "tar is installed in the image but never loaded at run time. Static check on the image built from this repository (ghcr.io/vtr4n/juice-shop@sha256:984d80df68cc, commit 8c40b49, 2026-12-09): the only copy is node_modules/tar 7.5.22, and the only files that load it are build tools: node-gyp's installer (lib/install.js; nothing in the application loads node-gyp) and sqlite3/deps/extract.js, run only as a build action of sqlite3.gyp (building SQLite from source); cacache declares tar but never loads it; sqlite3's run-time code (lib/sqlite3.js, sqlite3-binding.js) loads only path, events, bindings and its compiled module. Dynamic check: the application run with a module-load trace and exercised (search, login, basket, file uploads incl. ZIP handling through unzipper, checkout with the order PDF through pdfkit, the B2B order) loaded 248 packages, including sqlite3, bindings, pdfkit and unzipper, and never tar, node-gyp or cacache. Remaining risk is at build time, where prebuild-install and node-gyp unpack downloaded archives: a supply-chain question, not a run-time one. The fix is tar 8.0.0, which no parent allows yet (sqlite3 ^7.5.10, node-gyp and cacache ^7.4.3). The statement names the exact tar version, so another version brings the finding back for review.",
+      "timestamp": "2026-12-09T18:30:00Z"
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2026-140236",
+        "aliases": [
+          "GHSA-qv2w-fc3h-pm27"
+        ]
+      },
+      "products": [
+        {
+          "@id": "pkg:oci/juice-shop?repository_url=ghcr.io/vtr4n/juice-shop",
+          "subcomponents": [
+            {
+              "@id": "pkg:npm/tar@7.5.22"
+            }
+          ]
+        }
+      ],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_in_execute_path",
+      "impact_statement": "tar is installed in the image but never loaded at run time. Static check on the image built from this repository (ghcr.io/vtr4n/juice-shop@sha256:984d80df68cc, commit 8c40b49, 2026-12-09): the only copy is node_modules/tar 7.5.22, and the only files that load it are build tools: node-gyp's installer (lib/install.js; nothing in the application loads node-gyp) and sqlite3/deps/extract.js, run only as a build action of sqlite3.gyp (building SQLite from source); cacache declares tar but never loads it; sqlite3's run-time code (lib/sqlite3.js, sqlite3-binding.js) loads only path, events, bindings and its compiled module. Dynamic check: the application run with a module-load trace and exercised (search, login, basket, file uploads incl. ZIP handling through unzipper, checkout with the order PDF through pdfkit, the B2B order) loaded 248 packages, including sqlite3, bindings, pdfkit and unzipper, and never tar, node-gyp or cacache. Remaining risk is at build time, where prebuild-install and node-gyp unpack downloaded archives: a supply-chain question, not a run-time one. The fix is tar 8.0.0, which no parent allows yet (sqlite3 ^7.5.10, node-gyp and cacache ^7.4.3). The statement names the exact tar version, so another version brings the finding back for review.",
+      "timestamp": "2026-12-09T18:30:00Z"
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2026-140235",
+        "aliases": [
+          "GHSA-rgjp-p5j7-w36x"
+        ]
+      },
+      "products": [
+        {
+          "@id": "pkg:oci/juice-shop?repository_url=ghcr.io/vtr4n/juice-shop",
+          "subcomponents": [
+            {
+              "@id": "pkg:npm/tar@7.5.22"
+            }
+          ]
+        }
+      ],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_in_execute_path",
+      "impact_statement": "tar is installed in the image but never loaded at run time. Static check on the image built from this repository (ghcr.io/vtr4n/juice-shop@sha256:984d80df68cc, commit 8c40b49, 2026-12-09): the only copy is node_modules/tar 7.5.22, and the only files that load it are build tools: node-gyp's installer (lib/install.js; nothing in the application loads node-gyp) and sqlite3/deps/extract.js, run only as a build action of sqlite3.gyp (building SQLite from source); cacache declares tar but never loads it; sqlite3's run-time code (lib/sqlite3.js, sqlite3-binding.js) loads only path, events, bindings and its compiled module. Dynamic check: the application run with a module-load trace and exercised (search, login, basket, file uploads incl. ZIP handling through unzipper, checkout with the order PDF through pdfkit, the B2B order) loaded 248 packages, including sqlite3, bindings, pdfkit and unzipper, and never tar, node-gyp or cacache. Remaining risk is at build time, where prebuild-install and node-gyp unpack downloaded archives: a supply-chain question, not a run-time one. The fix is tar 8.0.0, which no parent allows yet (sqlite3 ^7.5.10, node-gyp and cacache ^7.4.3). The statement names the exact tar version, so another version brings the finding back for review.",
+      "timestamp": "2026-12-09T18:30:00Z"
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2026-140234",
+        "aliases": [
+          "GHSA-wpwg-r92p-fjjh"
+        ]
+      },
+      "products": [
+        {
+          "@id": "pkg:oci/juice-shop?repository_url=ghcr.io/vtr4n/juice-shop",
+          "subcomponents": [
+            {
+              "@id": "pkg:npm/tar@7.5.22"
+            }
+          ]
+        }
+      ],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_in_execute_path",
+      "impact_statement": "tar is installed in the image but never loaded at run time. Static check on the image built from this repository (ghcr.io/vtr4n/juice-shop@sha256:984d80df68cc, commit 8c40b49, 2026-12-09): the only copy is node_modules/tar 7.5.22, and the only files that load it are build tools: node-gyp's installer (lib/install.js; nothing in the application loads node-gyp) and sqlite3/deps/extract.js, run only as a build action of sqlite3.gyp (building SQLite from source); cacache declares tar but never loads it; sqlite3's run-time code (lib/sqlite3.js, sqlite3-binding.js) loads only path, events, bindings and its compiled module. Dynamic check: the application run with a module-load trace and exercised (search, login, basket, file uploads incl. ZIP handling through unzipper, checkout with the order PDF through pdfkit, the B2B order) loaded 248 packages, including sqlite3, bindings, pdfkit and unzipper, and never tar, node-gyp or cacache. Remaining risk is at build time, where prebuild-install and node-gyp unpack downloaded archives: a supply-chain question, not a run-time one. The fix is tar 8.0.0, which no parent allows yet (sqlite3 ^7.5.10, node-gyp and cacache ^7.4.3). The statement names the exact tar version, so another version brings the finding back for review.",
+      "timestamp": "2026-12-09T18:30:00Z"
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2026-140230",
+        "aliases": [
+          "GHSA-xm6h-2993-3ch9"
+        ]
+      },
+      "products": [
+        {
+          "@id": "pkg:oci/juice-shop?repository_url=ghcr.io/vtr4n/juice-shop",
+          "subcomponents": [
+            {
+              "@id": "pkg:npm/tar@7.5.22"
+            }
+          ]
+        }
+      ],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_in_execute_path",
+      "impact_statement": "tar is installed in the image but never loaded at run time. Static check on the image built from this repository (ghcr.io/vtr4n/juice-shop@sha256:984d80df68cc, commit 8c40b49, 2026-12-09): the only copy is node_modules/tar 7.5.22, and the only files that load it are build tools: node-gyp's installer (lib/install.js; nothing in the application loads node-gyp) and sqlite3/deps/extract.js, run only as a build action of sqlite3.gyp (building SQLite from source); cacache declares tar but never loads it; sqlite3's run-time code (lib/sqlite3.js, sqlite3-binding.js) loads only path, events, bindings and its compiled module. Dynamic check: the application run with a module-load trace and exercised (search, login, basket, file uploads incl. ZIP handling through unzipper, checkout with the order PDF through pdfkit, the B2B order) loaded 248 packages, including sqlite3, bindings, pdfkit and unzipper, and never tar, node-gyp or cacache. Remaining risk is at build time, where prebuild-install and node-gyp unpack downloaded archives: a supply-chain question, not a run-time one. The fix is tar 8.0.0, which no parent allows yet (sqlite3 ^7.5.10, node-gyp and cacache ^7.4.3). The statement names the exact tar version, so another version brings the finding back for review.",
+      "timestamp": "2026-12-09T18:30:00Z"
     }
   ]
 }
