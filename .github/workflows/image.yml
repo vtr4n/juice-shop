@@ -2,7 +2,9 @@
 # Pushes to renovate-lab publish it as ghcr.io/vtr4n/juice-shop:renovate-lab
 # (and :sha-<commit>), with a signed build provenance attestation; the
 # appsec lab scans and attacks that image, pinned by digest. Pull requests
-# that change what goes into the image only build it, as a check.
+# that change what goes into the image only build it, as a check. A push that
+# changes nothing in the image (tests, workflows, the VEX document, the gate
+# baseline) skips the build and scans the image already published.
 name: image
 on:
   push:
@@ -29,7 +31,39 @@ env:
   IMAGE: ghcr.io/${{ github.repository }}
 
 jobs:
+  # Does this push change anything that goes into the image? Files outside the
+  # build context (.dockerignore: tests, workflows, the VEX document and the
+  # gate baseline...) do not, so a change to them is scanned without a rebuild.
+  changes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    outputs:
+      build: ${{ steps.decide.outputs.build }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Did anything that goes into the image change?
+        id: decide
+        env:
+          EVENT: ${{ github.event_name }}
+          BEFORE: ${{ github.event.before }}
+        run: |
+          if [[ "$EVENT" != push || -z "$BEFORE" || "$BEFORE" =~ ^0+$ ]]; then
+            build=true; why="not a push to an existing branch"
+          elif ! git fetch -q --depth=1 origin "$BEFORE"; then
+            build=true; why="the previous commit is not available"
+          else
+            git diff --name-only "$BEFORE" "$GITHUB_SHA" > "$RUNNER_TEMP/changed.txt"
+            build=$(python3 -I .github/scripts/image-inputs-changed.py < "$RUNNER_TEMP/changed.txt")
+            why="$(wc -l < "$RUNNER_TEMP/changed.txt") files changed"
+          fi
+          echo "build=$build" >> "$GITHUB_OUTPUT"
+          echo "Rebuild the image: **$build** ($why)" >> "$GITHUB_STEP_SUMMARY"
+
   build:
+    needs: changes
+    if: needs.changes.outputs.build == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 45
     outputs:
@@ -83,18 +117,47 @@ jobs:
           echo "Image: \`${{ env.IMAGE }}@${{ steps.build.outputs.digest }}\`" >> "$GITHUB_STEP_SUMMARY"
           echo "Pushed: ${{ github.event_name != 'pull_request' }}" >> "$GITHUB_STEP_SUMMARY"
 
-  # Security scan of what was just published (source and image, by digest),
-  # with the appsec lab's reusable workflow pinned to a lab commit. These
-  # reports are what the lab imports into DefectDojo. Report only for now.
+  # The image to scan: the one this run built, or, when nothing in the image
+  # changed, the one currently published as :renovate-lab
+  image-ref:
+    needs: [changes, build]
+    if: >-
+      always() && github.event_name != 'pull_request' && needs.changes.result == 'success'
+      && (needs.build.result == 'success' || needs.build.result == 'skipped')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    outputs:
+      ref: ${{ steps.ref.outputs.ref }}
+    steps:
+      - name: Which image to scan
+        id: ref
+        env:
+          BUILT: ${{ needs.build.outputs.digest }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          if [[ -n "$BUILT" ]]; then
+            digest="$BUILT"
+            echo "Scanning the image built by this run: \`$IMAGE@$digest\`" >> "$GITHUB_STEP_SUMMARY"
+          else
+            digest=$(docker buildx imagetools inspect "$IMAGE:$TAG" --format '{{json .Manifest}}' | jq -r .digest)
+            echo "Image not rebuilt (nothing in it changed): scanning the published \`$IMAGE:$TAG\` (\`$digest\`)" >> "$GITHUB_STEP_SUMMARY"
+          fi
+          [[ "$digest" =~ ^sha256:[0-9a-f]{64}$ ]] || { echo "::error::No image digest: '$digest'"; exit 1; }
+          echo "ref=$IMAGE@$digest" >> "$GITHUB_OUTPUT"
+
+  # Security scan of the image above and of this commit's source, with the
+  # appsec lab's reusable workflow pinned to a lab commit. These reports are
+  # what the lab imports into DefectDojo. Report only for now.
   appsec:
-    needs: build
-    if: github.event_name != 'pull_request'
+    needs: image-ref
     uses: vtr4n/appsec-lab-2026/.github/workflows/appsec-scan.yml@c2024a500b8daf291e9a990a570c460865ad693f # main
     permissions:
       contents: read
       security-events: write
     with:
-      image: ghcr.io/${{ github.repository }}@${{ needs.build.outputs.digest }}
+      image: ${{ needs.image-ref.outputs.ref }}
       image-name: juice-shop
       vex: vex/openvex.json
       artifact-name: appsec-reports
