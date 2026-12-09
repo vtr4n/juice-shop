@@ -32,6 +32,8 @@ jobs:
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 45
+    outputs:
+      digest: ${{ steps.build.outputs.digest }}
     permissions:
       contents: read
       packages: write       # push to ghcr.io (pushes only, not pull requests)
@@ -80,3 +82,19 @@ jobs:
         run: |
           echo "Image: \`${{ env.IMAGE }}@${{ steps.build.outputs.digest }}\`" >> "$GITHUB_STEP_SUMMARY"
           echo "Pushed: ${{ github.event_name != 'pull_request' }}" >> "$GITHUB_STEP_SUMMARY"
+
+  # Security scan of what was just published (source and image, by digest),
+  # with the appsec lab's reusable workflow pinned to a lab commit. These
+  # reports are what the lab imports into DefectDojo. Report only for now.
+  appsec:
+    needs: build
+    if: github.event_name != 'pull_request'
+    uses: vtr4n/appsec-lab-2026/.github/workflows/appsec-scan.yml@c2024a500b8daf291e9a990a570c460865ad693f # main
+    permissions:
+      contents: read
+      security-events: write
+    with:
+      image: ghcr.io/${{ github.repository }}@${{ needs.build.outputs.digest }}
+      image-name: juice-shop
+      vex: vex/openvex.json
+      artifact-name: appsec-reports

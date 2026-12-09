@@ -104,3 +104,16 @@ jobs:
       - name: Frontend tests
         working-directory: frontend
         run: npm test
+
+  # The security gate on pull requests, next to the tests: the appsec lab's
+  # reusable scan (source only: the image is built but not pushed for pull
+  # requests). Report only for now: it shows findings but does not block.
+  appsec:
+    if: github.event_name == 'pull_request'
+    uses: vtr4n/appsec-lab-2026/.github/workflows/appsec-scan.yml@c2024a500b8daf291e9a990a570c460865ad693f # main
+    permissions:
+      contents: read
+      security-events: write
+    with:
+      vex: vex/openvex.json
+      artifact-name: appsec-reports-pr
