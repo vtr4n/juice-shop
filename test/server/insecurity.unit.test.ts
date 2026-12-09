@@ -134,8 +134,8 @@ void describe('insecurity', () => {
       assert.equal(security.sanitizeHtml('Sani<iframe src="alert("IFrameXSS")"></iframe>tizedIFrame'), 'SanitizedIFrame')
     })
 
-    void it('can be bypassed by exploiting lack of recursive sanitization', () => {
-      assert.equal(security.sanitizeHtml('<<script>Foo</script>iframe src="javascript:alert(`xss`)">'), '<iframe src="javascript:alert(`xss`)">')
+    void it('cannot be bypassed by nesting tags (sanitize-html 2.x escapes the leftover markup)', () => {
+      assert.equal(security.sanitizeHtml('<<script>Foo</script>iframe src="javascript:alert(`xss`)">'), '&lt;iframe src="javascript:alert(`xss`)"&gt;')
     })
   })
 
@@ -183,8 +183,8 @@ void describe('insecurity', () => {
       assert.equal(security.sanitizeSecure('Sani<iframe src="alert("IFrameXSS")"></iframe>tizedIFrame'), 'SanitizedIFrame')
     })
 
-    void it('cannot be bypassed by exploiting lack of recursive sanitization', () => {
-      assert.equal(security.sanitizeSecure('Bla<<script>Foo</script>iframe src="javascript:alert(`xss`)">Blubb'), 'BlaBlubb')
+    void it('cannot be bypassed by exploiting lack of recursive sanitization (sanitize-html 2.x escapes the leftover markup)', () => {
+      assert.equal(security.sanitizeSecure('Bla<<script>Foo</script>iframe src="javascript:alert(`xss`)">Blubb'), 'Bla&lt;iframe src="javascript:alert(`xss`)"&gt;Blubb')
     })
   })
 
