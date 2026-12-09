@@ -31,13 +31,16 @@ jobs:
       - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
         with:
           node-version: ${{ env.NODE_VERSION }}
-          # Cache npm's downloads (~/.npm), not node_modules: a Renovate pull
-          # request changes the lockfile, which would miss a node_modules
-          # cache, while most downloaded packages are still the same
-          cache: npm
-          cache-dependency-path: |
-            package-lock.json
-            frontend/package-lock.json
+      # Cache npm's downloads (~/.npm), not node_modules. A Renovate pull
+      # request changes a lockfile, so the exact key misses; restore-keys
+      # then falls back to the latest cache, where most packages still are.
+      # (setup-node's own "cache: npm" has no such fallback.) One cache per
+      # job: the frontend job downloads only part of the packages.
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
+        with:
+          path: ~/.npm
+          key: npm-${{ github.job }}-${{ runner.os }}-${{ hashFiles('package-lock.json', 'frontend/package-lock.json') }}
+          restore-keys: npm-${{ github.job }}-${{ runner.os }}-
       - name: Install without build
         run: |
           npm install --global npm@${{ env.NPM_VERSION }}
@@ -53,13 +56,16 @@ jobs:
       - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
         with:
           node-version: ${{ env.NODE_VERSION }}
-          # Cache npm's downloads (~/.npm), not node_modules: a Renovate pull
-          # request changes the lockfile, which would miss a node_modules
-          # cache, while most downloaded packages are still the same
-          cache: npm
-          cache-dependency-path: |
-            package-lock.json
-            frontend/package-lock.json
+      # Cache npm's downloads (~/.npm), not node_modules. A Renovate pull
+      # request changes a lockfile, so the exact key misses; restore-keys
+      # then falls back to the latest cache, where most packages still are.
+      # (setup-node's own "cache: npm" has no such fallback.) One cache per
+      # job: the frontend job downloads only part of the packages.
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
+        with:
+          path: ~/.npm
+          key: npm-${{ github.job }}-${{ runner.os }}-${{ hashFiles('package-lock.json', 'frontend/package-lock.json') }}
+          restore-keys: npm-${{ github.job }}-${{ runner.os }}-
       - name: Install and build (frontend and server)
         run: |
           npm install --global npm@${{ env.NPM_VERSION }}
@@ -78,13 +84,16 @@ jobs:
       - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
         with:
           node-version: ${{ env.NODE_VERSION }}
-          # Cache npm's downloads (~/.npm), not node_modules: a Renovate pull
-          # request changes the lockfile, which would miss a node_modules
-          # cache, while most downloaded packages are still the same
-          cache: npm
-          cache-dependency-path: |
-            package-lock.json
-            frontend/package-lock.json
+      # Cache npm's downloads (~/.npm), not node_modules. A Renovate pull
+      # request changes a lockfile, so the exact key misses; restore-keys
+      # then falls back to the latest cache, where most packages still are.
+      # (setup-node's own "cache: npm" has no such fallback.) One cache per
+      # job: the frontend job downloads only part of the packages.
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
+        with:
+          path: ~/.npm
+          key: npm-${{ github.job }}-${{ runner.os }}-${{ hashFiles('package-lock.json', 'frontend/package-lock.json') }}
+          restore-keys: npm-${{ github.job }}-${{ runner.os }}-
       # The frontend tests only need the frontend's own packages: no root
       # install (about 1,250 packages) and no production build
       - name: Install the frontend only
