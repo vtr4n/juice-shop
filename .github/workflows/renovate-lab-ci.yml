@@ -3,8 +3,10 @@
 # (multi-OS matrix, Cypress, releases, website updates needing upstream secrets).
 name: renovate-lab-ci
 on:
+  # Pushes to the default branch, and pull requests (Renovate's included).
+  # Not "push" on renovate/** too: each Renovate update would run twice.
   push:
-    branches: [renovate-lab, "renovate/**"]
+    branches: [renovate-lab]
   pull_request:
   workflow_dispatch:
 
@@ -49,7 +51,10 @@ jobs:
           npm install --global npm@${{ env.NPM_VERSION }}
           npm ci
       - run: npm run test:server
-      - run: npm run test:api
+      # Run the API tests even when server tests fail, so one failure does
+      # not hide another
+      - if: ${{ !cancelled() }}
+        run: npm run test:api
 
   frontend-tests:
     runs-on: ubuntu-latest
