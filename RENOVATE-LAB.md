@@ -14,7 +14,7 @@ It is not a maintained copy of Juice Shop: use the upstream project.
 
 Stages, each a change to `renovate.json5`:
 
-1. Inventory: everything waits for approval on the Dependency Dashboard.
-2. Security updates (osv.dev) open pull requests directly.
+1. Inventory: everything waits for approval on the Dependency Dashboard (done).
+2. Security updates (osv.dev) open pull requests directly, at the lowest fixed version (current).
 3. Routine flow: groups, schedule, lockfile maintenance.
 4. Automerge of patch and minor updates when CI passes.

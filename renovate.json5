@@ -1,20 +1,32 @@
 // Renovate experiment on OWASP Juice Shop v20.5.0 (see RENOVATE-LAB.md).
-// Stage 1: inventory only. Renovate lists every available update on the
-// Dependency Dashboard issue and opens a pull request only for the boxes
-// ticked there.
+// Stage 2: security updates. Routine updates still wait for approval on the
+// Dependency Dashboard; an update that fixes a known vulnerability opens a
+// pull request directly.
 {
   $schema: "https://docs.renovatebot.com/renovate-schema.json",
   extends: ["config:recommended"],
   labels: ["dependencies"],
 
-  // Nothing is opened without approval on the dashboard
+  // Routine updates: nothing is opened without approval on the dashboard
   dependencyDashboardApproval: true,
 
   // Wait a week after a release before proposing it
   minimumReleaseAge: "7 days",
   internalChecksFilter: "strict",
 
-  // Stage 2 turns security updates on; off for now
-  vulnerabilityAlerts: { enabled: false },
-  osvVulnerabilityAlerts: false,
+  // Vulnerabilities from osv.dev (works without GitHub's Dependabot alerts,
+  // which are off by default on forks). Only direct dependencies: a
+  // vulnerable transitive package is fixed by updating its parent.
+  osvVulnerabilityAlerts: true,
+  vulnerabilityAlerts: {
+    enabled: true,
+    labels: ["dependencies", "security"],
+    // Security fixes skip the approval, the schedule and the waiting time
+    dependencyDashboardApproval: false,
+    schedule: ["at any time"],
+    minimumReleaseAge: null,
+    // Propose the lowest version that fixes the vulnerability, not the
+    // latest: the smallest change that closes the advisory
+    vulnerabilityFixStrategy: "lowest",
+  },
 }
